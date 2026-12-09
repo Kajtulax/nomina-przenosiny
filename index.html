@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Nomina — nowy adres</title>
+<style>
+:root{color-scheme:light dark;--bg:#f2f4f7;--fg:#17212b;--muted:#5b6876}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1117;--fg:#e6edf4;--muted:#9aa7b4}}
+body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;box-sizing:border-box;padding:16px;
+  background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center}
+p{margin:0 0 6px}.m{color:var(--muted);font-size:14px}a{color:inherit;text-underline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+<p>Nomina ma nowy adres: <b>nominaanatomia.pl</b></p>
+<p class="m">Przenoszę Twoje postępy… Jeśli nic się nie dzieje, <a href="https://nominaanatomia.pl/">przejdź do Nominy</a>.</p>
+</main>
+<script>
+// Pomocnicza strona przeprowadzki: odczytuje postępy Nominy zapisane w tej przeglądarce pod starym adresem
+// (kajtulax.github.io/Nomina) i przekazuje je na nominaanatomia.pl w części adresu po # (nie trafia ona do żadnego serwera).
+// Sesja logowania nie jest przenoszona.
+(function(){
+  var NEW='https://nominaanatomia.pl/',KEYS=['osteo-prog','osteo-set','osteo-best','nomina-ver','nomina-look'],d={},n=0,f='przenies=0';
+  try{for(var i=0;i<KEYS.length;i++){var v=localStorage.getItem(KEYS[i]);if(v!==null){d[KEYS[i]]=v;n++}}}catch(e){}
+  if(n)try{
+    var b=new TextEncoder().encode(JSON.stringify({v:1,d:d})),s='';
+    for(var k=0;k<b.length;k+=8192)s+=String.fromCharCode.apply(null,b.subarray(k,k+8192));
+    f='przenies=1.'+btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  }catch(e){}
+  location.replace(NEW+'#'+f);
+})();
+</script>
+</body>
+</html>
